@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Nisa'ya Özel 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #ffe6f2;
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 40px;
+        }
+
+        h1 {
+            color: #d4006e;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        button {
+            background: #ff4da6;
+            border: none;
+            padding: 15px 30px;
+            color: white;
+            font-size: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #d4006e;
+        }
+
+        .card {
+            display: none;
+            margin: 30px auto;
+            width: 70%;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            animation: fade 0.6s forwards;
+        }
+
+        .card img {
+            width: 80%;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        audio {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Nisa 💖</h1>
+        <h2>Birlikte: <span id="days"></span> gündür</h2>
+
+        <!-- Müzik -->
+        <audio controls autoplay>
+            <source src="muzik.mp3" type="audio/mpeg">
+            Tarayıcınız ses oynatmayı desteklemiyor.
+        </audio>
+
+        <div class="buttons">
+            <button onclick="showCard(1)">💌 Mesaj 1</button>
+            <button onclick="showCard(2)">💖 Mesaj 2</button>
+            <button onclick="showCard(3)">🌙 Mesaj 3</button>
+        </div>
+
+        <!-- 1. Mesaj Kartı -->
+        <div class="card" id="card1">
+            <h2>💌 Sen Benim En Güzel Hikayemsin</h2>
+            <p>Nisa, seninle geçen her gün, hayatımın en özel sayfası oluyor.</p>
+            <img src="foto1.jpg">
+        </div>
+
+        <!-- 2. Mesaj Kartı -->
+        <div class="card" id="card2">
+            <h2>💖 İyi Ki Varsın</h2>
+            <p>Gülüşün… Sesin… Varlığın… Hepsi beni benden alıyor. Seni çok seviyorum.</p>
+            <img src="foto2.jpg">
+        </div>
+
+        <!-- 3. Mesaj Kartı -->
+        <div class="card" id="card3">
+            <h2>🌙 Her Gece Dua Ettiklerimden Birisin</h2>
+            <p>Seninle bir gelecek düşünmek bile kalbimi hızlandırıyor…</p>
+            <img src="foto3.jpg">
+        </div>
+    </div>
+
+
+    <!-- Gün Hesaplama -->
+    <script>
+        const startDate = new Date(2025, 4, 18); // 18 Mayıs 2025
+        const today = new Date();
+        const diff = today - startDate;
+        const daysPassed = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById("days").innerText = daysPassed;
+
+        function showCard(n) {
+            document.getElementById("card1").style.display = "none";
+            document.getElementById("card2").style.display = "none";
+            document.getElementById("card3").style.display = "none";
+            document.getElementById("card" + n).style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
